@@ -106,7 +106,6 @@ export const restaurant = {
   },
   admin: {
     email: 'admin@demoskitchen.example',
-    password: 'demo1234',
   },
   payments: [
     { id: 'cod', label: 'Cash on delivery', description: 'Pay the courier when your order arrives.', orderTypes: ['delivery'] },

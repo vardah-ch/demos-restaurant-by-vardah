@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { LoadingState } from './components/common/States';
 import { AdminLayout } from './components/layout/AdminLayout';
 import { PublicLayout } from './components/layout/PublicLayout';
@@ -22,7 +22,6 @@ import Legal from './pages/Legal';
 import NotFound from './pages/NotFound';
 import { CookieNotice } from './components/common/CookieNotice';
 
-const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const AdminOrders = lazy(() => import('./pages/admin/AdminOrders'));
 const AdminMenu = lazy(() => import('./pages/admin/AdminMenu'));
@@ -57,7 +56,7 @@ export default function App() {
                       <Route path="/terms" element={<Legal type="terms" />} />
                       <Route path="*" element={<NotFound />} />
                     </Route>
-                    <Route path="/admin/login" element={<AdminLogin />} />
+                    <Route path="/admin/login" element={<Navigate to="/admin" replace />} />
                     <Route path="/admin" element={<AdminLayout />}>
                       <Route index element={<AdminDashboard />} />
                       <Route path="orders" element={<AdminOrders />} />
