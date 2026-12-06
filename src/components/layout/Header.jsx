@@ -44,7 +44,7 @@ export function Header() {
     <header
       className={cn(
         'sticky top-0 z-50 transition-all duration-300',
-        scrolled ? 'bg-background/95 shadow-soft backdrop-blur-md' : 'bg-transparent',
+        scrolled ? 'bg-background shadow-soft' : 'bg-transparent',
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 lg:px-8">
@@ -107,7 +107,7 @@ export function Header() {
               ) : null}
             </AnimatePresence>
           </button>
-          <Button to="/menu" className="hidden sm:inline-flex">
+          <Button to="/menu" className="whitespace-nowrap max-sm:hidden">
             Order now
           </Button>
           <button

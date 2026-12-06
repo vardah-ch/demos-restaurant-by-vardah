@@ -37,7 +37,7 @@ export function Modal({ open, onClose, title, children, labelledBy = 'modal-titl
             transition={{ duration: 0.28 }}
             className={`relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-background shadow-lift sm:rounded-3xl ${wide ? 'max-w-4xl' : 'max-w-xl'}`}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-primary/10 bg-background/95 px-5 py-4 backdrop-blur">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-primary/10 bg-background px-5 py-4">
               {title ? (
                 <h2 id={labelledBy} className="font-display text-2xl text-ink">
                   {title}
