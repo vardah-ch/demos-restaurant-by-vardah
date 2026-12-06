@@ -1,4 +1,4 @@
-import { Navigate, NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useRestaurant } from '../../context/RestaurantContext';
 import { Button } from '../common/Button';
@@ -14,9 +14,8 @@ const LINKS = [
 ];
 
 export function AdminLayout() {
-  const { isAdmin, logout } = useAuth();
+  const { logout } = useAuth();
   const { restaurant } = useRestaurant();
-  if (!isAdmin) return <Navigate to="/admin/login" replace />;
   return (
     <div className="min-h-screen bg-background">
       <div className="flex min-h-screen flex-col lg:flex-row">
