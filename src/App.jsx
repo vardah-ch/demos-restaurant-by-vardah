@@ -20,6 +20,7 @@ import OrderConfirmation from './pages/OrderConfirmation';
 import OrderTracking from './pages/OrderTracking';
 import Legal from './pages/Legal';
 import NotFound from './pages/NotFound';
+import { CookieNotice } from './components/common/CookieNotice';
 
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
@@ -38,6 +39,7 @@ export default function App() {
           <OrderProvider>
             <CartProvider>
               <ToastProvider>
+                <CookieNotice />
                 <Suspense fallback={<LoadingState />}>
                   <Routes>
                     <Route element={<PublicLayout />}>
