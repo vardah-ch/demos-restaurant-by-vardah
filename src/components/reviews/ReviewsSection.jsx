@@ -1,4 +1,4 @@
-import { ThumbsUp } from 'lucide-react';
+import { Star, ThumbsUp } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useRestaurant } from '../../context/RestaurantContext';
 import { useToast } from '../../context/ToastContext';
@@ -39,6 +39,7 @@ export function ReviewsSection({ showComposer = true }) {
         </div>
         {showComposer ? <Button onClick={() => setOpen(true)}>Write a review</Button> : null}
       </div>
+      <p className="mt-2 text-sm text-muted">Sample reviews for this demo. Replace them with real guest reviews before launch.</p>
       <div className="mt-6 grid gap-6 lg:grid-cols-[280px_1fr]">
         <div className="rounded-3xl bg-white p-5 shadow-soft">
           <p className="font-display text-5xl">{overall.toFixed(1)}</p>
@@ -49,7 +50,7 @@ export function ReviewsSection({ showComposer = true }) {
               const pct = visible.length ? Math.round((dist[star] / visible.length) * 100) : 0;
               return (
                 <li key={star} className="flex items-center gap-2">
-                  <span className="w-8">{star}★</span>
+                  <span className="flex w-8 items-center gap-1">{star}<Star className="h-3 w-3 fill-current" aria-hidden="true" /></span>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-background">
                     <div className="h-full bg-accent" style={{ width: `${pct}%` }} />
                   </div>
@@ -75,7 +76,7 @@ export function ReviewsSection({ showComposer = true }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-semibold">{review.name}</h3>
-                    {review.verified ? <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary">Verified</span> : null}
+                    {review.verified ? <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">Verified</span> : null}
                   </div>
                   <p className="text-xs text-muted">{review.location} · {review.date}</p>
                   <StarRating value={review.rating} className="mt-1" />

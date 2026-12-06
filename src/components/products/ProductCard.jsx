@@ -26,10 +26,10 @@ export function ProductCard({ product }) {
           className="h-44 w-full object-cover transition duration-500 group-hover:scale-105"
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1">
-          {product.popular ? <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-bold text-white">Popular</span> : null}
-          {product.isNew ? <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-ink">New</span> : null}
-          {discount ? <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold text-white">-{discount}%</span> : null}
-          {!product.available ? <span className="rounded-full bg-red-700 px-2 py-0.5 text-[11px] font-bold text-white">Unavailable</span> : null}
+          {product.popular ? <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-bold text-white">Popular</span> : null}
+          {product.isNew ? <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-ink">New</span> : null}
+          {discount ? <span className="rounded-full bg-ink px-2 py-0.5 text-xs font-bold text-white">-{discount}%</span> : null}
+          {!product.available ? <span className="rounded-full bg-red-700 px-2 py-0.5 text-xs font-bold text-white">Unavailable</span> : null}
         </div>
       </button>
       <div className="flex flex-1 flex-col p-4">

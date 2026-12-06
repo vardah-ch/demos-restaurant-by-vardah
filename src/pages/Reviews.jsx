@@ -7,6 +7,7 @@ export default function Reviews() {
   return (
     <div className="py-8">
       <Seo title={`Reviews | ${restaurant.name}`} />
+      <h1 className="sr-only">Reviews</h1>
       <ReviewsSection />
     </div>
   );

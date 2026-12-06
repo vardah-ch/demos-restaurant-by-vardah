@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { LoadingState } from './components/common/States';
 import { AdminLayout } from './components/layout/AdminLayout';
 import { PublicLayout } from './components/layout/PublicLayout';
@@ -19,6 +19,7 @@ import Checkout from './pages/Checkout';
 import OrderConfirmation from './pages/OrderConfirmation';
 import OrderTracking from './pages/OrderTracking';
 import Legal from './pages/Legal';
+import NotFound from './pages/NotFound';
 
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
@@ -52,6 +53,7 @@ export default function App() {
                       <Route path="/track/:orderId" element={<OrderTracking />} />
                       <Route path="/privacy" element={<Legal type="privacy" />} />
                       <Route path="/terms" element={<Legal type="terms" />} />
+                      <Route path="*" element={<NotFound />} />
                     </Route>
                     <Route path="/admin/login" element={<AdminLogin />} />
                     <Route path="/admin" element={<AdminLayout />}>
@@ -63,7 +65,6 @@ export default function App() {
                       <Route path="reviews" element={<AdminReviews />} />
                       <Route path="settings" element={<AdminSettings />} />
                     </Route>
-                    <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 </Suspense>
               </ToastProvider>

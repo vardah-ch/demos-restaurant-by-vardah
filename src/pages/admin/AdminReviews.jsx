@@ -17,7 +17,7 @@ export default function AdminReviews() {
         {reviews.map((review) => (
           <li key={review.id} className="rounded-2xl bg-white p-4 shadow-soft">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold">{review.name} · {review.rating}★ · {review.status}</p>
+              <p className="font-semibold">{review.name} · {review.rating}/5 · {review.status}</p>
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" onClick={() => apply(review.id, { status: 'approved' })}>Approve</Button>
                 <Button variant="outline" onClick={() => apply(review.id, { status: 'rejected' })}>Reject</Button>
